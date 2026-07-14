@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="AI-powered Credit Card Approval Prediction System — get instant approval predictions based on your financial profile.">
+    <title>Credit Card Approval Prediction</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Animated Background Particles -->
+    <div class="bg-particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    <div class="overlay">
+        <div class="container">
+
+            <!-- Header -->
+            <div class="header">
+                <div class="logo-icon">
+                    <span class="card-icon">💳</span>
+                </div>
+                <h1>Credit Card Approval</h1>
+                <p class="subtitle">AI-Powered Instant Prediction System</p>
+            </div>
+
+            <!-- Prediction Result (shown at top when available) -->
+            {% if prediction %}
+            <div id="result-box" class="result {% if 'Approved' in prediction %}approved{% else %}rejected{% endif %}">
+                <div class="result-icon">
+                    {% if 'Approved' in prediction %}
+                    <span class="pulse-ring"></span>
+                    ✅
+                    {% else %}
+                    <span class="pulse-ring red"></span>
+                    ❌
+                    {% endif %}
+                </div>
+                <div class="result-text">{{ prediction }}</div>
+            </div>
+            {% endif %}
+
+            <!-- Form -->
+            <form id="predict-form" action="/predict" method="POST">
+
+                <!-- Section: Personal Information -->
+                <div class="section-header">
+                    <span class="section-icon">👤</span>
+                    <span>Personal Information</span>
+                </div>
+
+                <div class="field-group">
+                    <label for="gender">Gender</label>
+                    <select name="gender" id="gender">
+                        <option value="1">Male</option>
+                        <option value="0">Female</option>
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <label for="birth">Age <span class="hint">(years)</span></label>
+                    <input type="number" name="birth" id="birth" min="18" max="100" placeholder="e.g. 30" required>
+                </div>
+
+                <div class="field-group">
+                    <label for="family_status">Marital Status</label>
+                    <select name="family_status" id="family_status">
+                        <option value="0">Civil Marriage</option>
+                        <option value="1">Married</option>
+                        <option value="2">Separated</option>
+                        <option value="3">Single / Not Married</option>
+                        <option value="4">Widow</option>
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <label for="education">Education Level</label>
+                    <select name="education" id="education">
+                        <option value="0">Lower Secondary</option>
+                        <option value="1">Secondary / Special</option>
+                        <option value="2">Incomplete Higher</option>
+                        <option value="3">Higher Education</option>
+                        <option value="4">Academic Degree</option>
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <label for="children">Children</label>
+                    <input type="number" name="children" id="children" min="0" max="20" placeholder="e.g. 0" required>
+                </div>
+
+                <div class="field-group">
+                    <label for="family_members">Family Members</label>
+                    <input type="number" name="family_members" id="family_members" min="1" max="20" placeholder="e.g. 2"
+                        required>
+                </div>
+
+                <!-- Section: Financial Information -->
+                <div class="section-header">
+                    <span class="section-icon">💰</span>
+                    <span>Financial Information</span>
+                </div>
+
+                <div class="field-group">
+                    <label for="income">Annual Income <span class="hint">(₹)</span></label>
+                    <input type="number" name="income" id="income" min="0" placeholder="e.g. 150000" required>
+                </div>
+
+                <div class="field-group">
+                    <label for="income_type">Income Type</label>
+                    <select name="income_type" id="income_type">
+                        <option value="0">Commercial Associate</option>
+                        <option value="1">Pensioner</option>
+                        <option value="2">State Servant</option>
+                        <option value="3">Student</option>
+                        <option value="4">Working</option>
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <label for="employed">Years Employed</label>
+                    <input type="number" name="employed" id="employed" min="0" max="50" placeholder="e.g. 5" required>
+                </div>
+
+                <div class="field-group">
+                    <label for="car">Own Car?</label>
+                    <select name="car" id="car">
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <label for="house">Own Property?</label>
+                    <select name="house" id="house">
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <label for="housing_type">Housing Type</label>
+                    <select name="housing_type" id="housing_type">
+                        <option value="0">Co-op Apartment</option>
+                        <option value="1">House / Apartment</option>
+                        <option value="2">Municipal Apartment</option>
+                        <option value="3">Office Apartment</option>
+                        <option value="4">Rented Apartment</option>
+                        <option value="5">With Parents</option>
+                    </select>
+                </div>
+
+                <!-- Section: Contact Information -->
+                <div class="section-header">
+                    <span class="section-icon">📱</span>
+                    <span>Contact Information</span>
+                </div>
+
+                <div class="field-group">
+                    <label for="mobile">Mobile Phone</label>
+                    <select name="mobile" id="mobile">
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <label for="work">Work Phone</label>
+                    <select name="work" id="work">
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <label for="phone">Home Phone</label>
+                    <select name="phone" id="phone">
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <div class="field-group">
+                    <label for="email">Email</label>
+                    <select name="email" id="email">
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" id="submit-btn">
+                    <span class="btn-text">🔍 Predict Approval</span>
+                    <span class="btn-loader" style="display:none;">
+                        <span class="spinner"></span> Analyzing...
+                    </span>
+                </button>
+
+            </form>
+
+            <!-- Footer -->
+            <div class="footer">
+                <p>Powered by Machine Learning — Random Forest Classifier</p>
+                <p class="footer-sub">Built with Flask • scikit-learn • Python</p>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
